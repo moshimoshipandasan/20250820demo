@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>映画『たこ焼きデータ戦争 ～大阪ミナミの恋と青春と～』公式サイト</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Yu Gothic', 'Hiragino Sans', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('image.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .movie-tag {
+            background: linear-gradient(90deg, #FF6B35, #F72585);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: #FFD23F;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .release-date {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #FFD23F, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #FF6B35, #F72585);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #FFD23F;
+        }
+
+        .btn-secondary:hover {
+            background: #FFD23F;
+            color: #000;
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #FF6B35, #F72585);
+        }
+
+        .story-content {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 37, 133, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .cast-card {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .cast-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B35, #F72585);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .character-name {
+            font-size: 1.2rem;
+            color: #FFD23F;
+            margin-bottom: 5px;
+        }
+
+        .actor-name {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .staff-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .staff-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #FF6B35;
+        }
+
+        .staff-role {
+            color: #FFD23F;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .staff-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .trailer-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .trailer-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #240046, #FF6B35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+
+        .news-list {
+            margin-top: 30px;
+        }
+
+        .news-item {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .news-item:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .news-date {
+            color: #FFD23F;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #0a0a0a;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #FF6B35;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .floating-takoyaki {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 10s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(10deg); }
+            75% { transform: translateY(20px) rotate(-10deg); }
+        }
+
+        .takoyaki-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .takoyaki-2 { top: 60%; right: 5%; animation-delay: 2s; }
+        .takoyaki-3 { top: 30%; right: 10%; animation-delay: 4s; }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 20px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-takoyaki takoyaki-1">🍡</div>
+    <div class="floating-takoyaki takoyaki-2">🍡</div>
+    <div class="floating-takoyaki takoyaki-3">🍡</div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="movie-tag">2025年 夏 全国ロードショー</div>
+            <h1>たこ焼きデータ戦争<br>～大阪ミナミの恋と青春と～</h1>
+            <p class="subtitle">データと伝統が交差する、熱き青春グルメバトル！</p>
+            <div class="release-date">7.25 FRI</div>
+            <div class="cta-buttons">
+                <a href="#trailer" class="btn btn-primary">予告編を見る</a>
+                <a href="#story" class="btn btn-secondary">ストーリー</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="story">
+        <h2 class="section-title">STORY</h2>
+        <div class="story-content">
+            <p>東京から大阪に転校してきた高校生・田中ハルト。<br>
+            プログラミングが得意な彼は、クラスメイトの大阪みなみと出会い、<br>
+            伝統的なたこ焼き屋の危機を知る。</p>
+            <br>
+            <p>ライバル店「タコキング」はAIを駆使した最新技術で客を奪い、<br>
+            みなみの実家「大阪屋」は窮地に立たされていた。</p>
+            <br>
+            <p>そんな中、学園祭で開催される「大阪たこ焼き甲子園」への出場が決定。<br>
+            ハルトはデータサイエンスと伝統の味を融合させた<br>
+            究極のたこ焼き作りに挑戦する！</p>
+            <br>
+            <p><strong>データと心、どちらが本当の「おいしさ」を生み出すのか―</strong></p>
+        </div>
+    </section>
+
+    <section class="section" id="cast">
+        <h2 class="section-title">CAST</h2>
+        <div class="cast-grid">
+            <div class="cast-card">
+                <div class="cast-avatar">👨‍🎓</div>
+                <div class="character-name">田中ハルト</div>
+                <div class="actor-name">山田裕貴</div>
+            </div>
+            <div class="cast-card">
+                <div class="cast-avatar">👩‍🎓</div>
+                <div class="character-name">大阪みなみ</div>
+                <div class="actor-name">永野芽郁</div>
+            </div>
+            <div class="cast-card">
+                <div class="cast-avatar">🧑‍💼</div>
+                <div class="character-name">黒田レン</div>
+                <div class="actor-name">横浜流星</div>
+            </div>
+            <div class="cast-card">
+                <div class="cast-avatar">👩‍💼</div>
+                <div class="character-name">黒田麗華</div>
+                <div class="actor-name">今田美桜</div>
+            </div>
+            <div class="cast-card">
+                <div class="cast-avatar">👨‍🍳</div>
+                <div class="character-name">佐藤ケンジ</div>
+                <div class="actor-name">佐藤健</div>
+            </div>
+            <div class="cast-card">
+                <div class="cast-avatar">👩‍🔬</div>
+                <div class="character-name">山田アヤ</div>
+                <div class="actor-name">浜辺美波</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="staff">
+        <h2 class="section-title">STAFF</h2>
+        <div class="staff-list">
+            <div class="staff-item">
+                <div class="staff-role">監督</div>
+                <div class="staff-name">本広克行</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">脚本</div>
+                <div class="staff-name">宮藤官九郎</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">音楽</div>
+                <div class="staff-name">菅野よう子</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">プロデューサー</div>
+                <div class="staff-name">川村元気</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">撮影</div>
+                <div class="staff-name">阿藤正一</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">美術</div>
+                <div class="staff-name">種田陽平</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="visual-gallery" style="background: #0a0a0a; padding: 80px 20px;">
+        <h2 class="section-title" style="color: #FFD23F; margin-bottom: 60px;">VISUAL GALLERY</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
+            <div style="position: relative; overflow: hidden; border-radius: 15px; box-shadow: 0 20px 60px rgba(255, 107, 53, 0.3); transform: scale(1); transition: transform 0.3s ease;">
+                <img src="image.png" alt="メインビジュアル" style="width: 100%; height: auto; display: block;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 20px;">
+                    <p style="color: #FFD23F; font-weight: bold; margin: 0;">特報ビジュアル</p>
+                    <p style="color: #fff; font-size: 0.9rem; margin: 5px 0 0 0;">青春×データ×たこ焼きの新感覚エンタメ！</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="background: linear-gradient(135deg, #FF6B35, #F72585); padding: 30px; border-radius: 15px;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">🍡 累計動員</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold;">100万人突破！</p>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">※公開3週目速報</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px; border: 2px solid #FFD23F;">
+                    <h3 style="color: #FFD23F; margin-bottom: 15px;">観客満足度</h3>
+                    <div style="font-size: 2rem;">⭐⭐⭐⭐⭐</div>
+                    <p style="font-size: 2rem; font-weight: bold;">98.7%</p>
+                    <p style="font-size: 0.9rem; color: #aaa;">「また観たい」率 No.1</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="trailer">
+        <h2 class="section-title">TRAILER</h2>
+        <div class="trailer-container">
+            <div class="trailer-placeholder">
+                ▶️ 予告編
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="news">
+        <h2 class="section-title">NEWS</h2>
+        <div class="news-list">
+            <div class="news-item">
+                <div class="news-date">2025.03.15</div>
+                <div class="news-title">主題歌はOfficial髭男dismの新曲「たこ焼きラプソディー」に決定！</div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2025.03.01</div>
+                <div class="news-title">大阪・道頓堀で大規模ロケ敢行！エキストラ500人が参加</div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2025.02.14</div>
+                <div class="news-title">特報映像解禁！実際のたこ焼き職人が技術指導として参加</div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2025.01.20</div>
+                <div class="news-title">キャスト発表！豪華若手俳優陣が集結</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="history" style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 37, 133, 0.1));">
+        <h2 class="section-title">TAKOYAKI HISTORY</h2>
+        <div style="text-align: center; padding: 40px; background: rgba(255, 255, 255, 0.05); border-radius: 20px; border: 2px solid #FFD23F;">
+            <div style="font-size: 3rem; margin-bottom: 20px;">🍡</div>
+            <h3 style="font-size: 1.8rem; color: #FFD23F; margin-bottom: 20px;">たこ焼きの歴史を知る</h3>
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 30px;">
+                映画の舞台となる大阪のソウルフード「たこ焼き」。<br>
+                その深い歴史と文化的背景を学んでみませんか？
+            </p>
+            <a href="https://mhnuodqi.gensparkspace.com/" target="_blank" class="btn btn-primary" style="display: inline-block; padding: 15px 40px; font-size: 18px; font-weight: bold; text-decoration: none;">
+                たこ焼きの歴史を詳しく見る →
+            </a>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #aaa;">
+                ※外部サイトへ移動します
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">YouTube</a>
+            <a href="#" class="social-link">TikTok</a>
+        </div>
+        <div class="copyright">
+            © 2025 映画「たこ焼きデータ戦争」製作委員会
+        </div>
+    </footer>
+
+    <audio id="bgm" loop>
+        <source src="たこ焼き戦争ラブストーリー.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // スムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // BGM自動再生（ユーザーインタラクション後）
+        let audioPlayed = false;
+        document.addEventListener('click', function() {
+            if (!audioPlayed) {
+                const audio = document.getElementById('bgm');
+                audio.volume = 0.3;
+                audio.play().catch(e => console.log('Audio play failed:', e));
+                audioPlayed = true;
+            }
+        });
+
+        // 予告編プレースホルダーのアニメーション
+        const trailerPlaceholder = document.querySelector('.trailer-placeholder');
+        if (trailerPlaceholder) {
+            trailerPlaceholder.addEventListener('click', function() {
+                this.innerHTML = '🎬 準備中...';
+                setTimeout(() => {
+                    this.innerHTML = '▶️ 予告編';
+                }, 2000);
+            });
+        }
+
+        // パララックス効果
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

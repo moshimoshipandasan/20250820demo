@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(node server.js)",
+      "Bash(npx playwright install:*)",
+      "Bash(node:*)",
+      "Bash(start http://localhost:8080)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
